@@ -81,16 +81,16 @@ def plot(results, out, scope):
                          'axes.spines.right':False,'svg.fonttype':'none'})
     top=results['ranking'][:15]
     fig,ax=plt.subplots(figsize=(10,7));y=range(len(top));counts=[r['linked_drugs'] for r in top]
-    ax.barh(y,counts,color='#b8d7df',label='Linked drug records')
+    ax.barh(y,counts,color='#b8d7df',label='Drugs for this target')
     ax.barh(y,[r['reported_approved'] for r in top],height=.48,color='#176383',label='Of these: approval reported')
     for i,r in enumerate(top):
         ax.text(r['linked_drugs']+.8,i,str(r['linked_drugs']),va='center',fontsize=9)
         approved=r['reported_approved']
         if approved:ax.text(approved-.8 if approved>=8 else approved+.8,i,str(approved),va='center',
                             ha='right' if approved>=8 else 'left',fontsize=8,color='white' if approved>=8 else '#123f60')
-    ax.set_yticks(list(y),[display(r) for r in top]);ax.invert_yaxis();ax.set_xlabel('Distinct linked drug records')
+    ax.set_yticks(list(y),[display(r) for r in top]);ax.invert_yaxis();ax.set_xlabel('Distinct drugs for this target')
     ax.xaxis.set_major_locator(MaxNLocator(integer=True));ax.grid(axis='x',color='#e3ecef');ax.set_axisbelow(True)
-    ax.set_title('Most connected targets',loc='left',weight='bold',fontsize=16)
+    ax.set_title('Targets with the most drugs',loc='left',weight='bold',fontsize=16)
     view='phase/approved' if scope=='clinical' else 'broad source'
     ax.legend(frameon=False,loc='lower right');fig.text(.02,.015,f'Sources: TTD 2024 snapshot and paper-derived catalog; {view} view.\nApproval is drug-level and may be outside the U.S.',fontsize=8,color='#526978')
     fig.tight_layout(rect=(0,.06,1,1));save(fig,out/'target-rankings')
@@ -137,10 +137,10 @@ def plot(results, out, scope):
     bins=['1','2','3–4','5–9','10+']; counts=[summary['degree'][b] for b in bins]
     fig,ax=plt.subplots(figsize=(9,4.8)); bars=ax.bar(bins,counts,color=[COLORS(.3+.6*n/max(counts)) for n in counts])
     ax.bar_label(bars,labels=[f'{n:,}' for n in counts],padding=4,fontsize=9)
-    ax.set_ylim(0,max(counts)*1.15);ax.set_xlabel('Number of linked target records per drug')
-    ax.set_ylabel('Distinct drug records');ax.set_title('How many targets are linked to each drug?',loc='left',weight='bold',fontsize=16)
+    ax.set_ylim(0,max(counts)*1.15);ax.set_xlabel('Number of recorded targets per drug')
+    ax.set_ylabel('Distinct drug records');ax.set_title('How many targets are recorded for each drug?',loc='left',weight='bold',fontsize=16)
     ax.grid(axis='y',color='#e3ecef');ax.set_axisbelow(True)
-    fig.text(.02,.015,f'TTD 2024 snapshot and paper-derived catalog; {view} view.\nLinks reflect source coverage and grouping, not proven clinical mechanisms.',fontsize=8,color='#526978')
+    fig.text(.02,.015,f'TTD 2024 snapshot and paper-derived catalog; {view} view.\nTarget associations reflect source coverage and grouping, not proven clinical mechanisms.',fontsize=8,color='#526978')
     fig.tight_layout(rect=(0,.09,1,1));save(fig,out/'drug-target-degree')
 
     queue=summary['queue']
@@ -149,7 +149,7 @@ def plot(results, out, scope):
         ax.hlines(y,0,counts,color='#b8d7df',linewidth=4);ax.scatter(counts,y,s=60,color='#cf703b',zorder=3)
         for i,n in enumerate(counts):ax.text(n+.5,i,str(n),va='center',fontsize=9)
         ax.set_yticks(list(y),[display(r) for r in queue]);ax.invert_yaxis();ax.set_xlim(0,max(counts)*1.18)
-        ax.set_xlabel('Distinct linked drug records');ax.set_title('Targets with no approval recorded in this snapshot',loc='left',weight='bold',fontsize=15)
+        ax.set_xlabel('Distinct drugs for this target');ax.set_title('Targets: no drug approval recorded in this snapshot',loc='left',weight='bold',fontsize=15)
         ax.grid(axis='x',color='#e3ecef');ax.set_axisbelow(True)
         fig.text(.02,.015,f'TTD 2024 snapshot and paper-derived catalog; {view} view.\nA missing approval is not proof of no approval, drug failure, or target failure.',fontsize=8,color='#526978')
         fig.tight_layout(rect=(0,.07,1,1));save(fig,out/'targets-no-recorded-approval')

@@ -22,7 +22,7 @@
     filtered.forEach((r) => {
       const row = document.createElement('tr'); const target = cell(row, label(r)); target.title = r.target_name;
       cell(row, r.target_category || 'Unclear'); const barCell = cell(row, '');
-      const bar = document.createElement('div'); bar.className = 'bar'; bar.setAttribute('aria-label', `${r.linked_drugs} linked drugs, ${r.reported_approved} with approval reported`);
+      const bar = document.createElement('div'); bar.className = 'bar'; bar.setAttribute('aria-label', `${r.linked_drugs} drugs for this target; of these, ${r.reported_approved} have a reported approval`);
       const total = document.createElement('div'); total.className = 'bar-total'; total.style.width = `${100 * r.linked_drugs / max}%`;
       const approved = document.createElement('div'); approved.className = 'bar-approved'; approved.style.width = `${100 * r.reported_approved / max}%`;
       bar.append(total, approved); barCell.appendChild(bar); cell(row, number(r.linked_drugs), 'num'); cell(row, number(r.reported_approved), 'num'); $('rows').appendChild(row);

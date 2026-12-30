@@ -1,0 +1,13 @@
+{
+  "downloaded_studies": 24328,
+  "matched_studies": 6535,
+  "candidate_drugs": 1582,
+  "candidate_rows": 15771,
+  "distinct_study_drug_pairs": 11437,
+  "ambiguous_aliases_skipped": 83,
+  "placebo_interventions_skipped": 4577,
+  "base_database_sha256": "181fb9987037da15325689e3bab1e243c65d9dd458f5caa095423bccfe45c522",
+  "retrieval_utc": "2026-12-29T19:41:19.184424+00:00",
+  "as_of_study_start": "2026-12-29",
+  "meaning": "Exact intervention-name candidates only; clinical phase does not verify identity, target, role, or first entry."
+}

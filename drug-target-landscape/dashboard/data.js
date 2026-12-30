@@ -5,12 +5,16 @@ window.LANDSCAPE_DATA = {
     "target_count": 2428,
     "drug_count": 10779,
     "relationship_count": 14523,
-    "candidate_date_window": "2015\u20132024",
-    "unit": "distinct linked drug records",
+    "fda_2026_overlay": {
+      "drug_count": 10,
+      "newly_approved_in_view": 7,
+      "fda_layer_sha256": "f5da8a624ab382bc29486558a0804520a26a619d168188e59515e16df33f6bdb",
+      "note": "Unique exact canonical-name matches to FDA products; target relevance for the approved indication is not necessarily verified."
+    },
     "limits": [
       "Source-reported approval may be non-US and is a drug-level claim.",
-      "Candidate study dates are not verified first clinical entry or trial counts.",
-      "The dataset is not a complete matched cohort; do not infer failure or success rates."
+      "FDA 2026 identity matches do not verify which target mediates the approved use.",
+      "The source coverage is incomplete; do not infer failure or clinical success rates."
     ]
   },
   "targets": [
@@ -68,7 +72,7 @@ window.LANDSCAPE_DATA = {
       "gene_symbol": "ESR1",
       "target_category": "Nuclear hormone receptors",
       "linked_drugs": 88,
-      "reported_approved": 47
+      "reported_approved": 48
     },
     {
       "target_id": "TGT-p35367-1",
@@ -204,7 +208,7 @@ window.LANDSCAPE_DATA = {
       "gene_symbol": "GLP1R",
       "target_category": "GPCRs",
       "linked_drugs": 59,
-      "reported_approved": 8
+      "reported_approved": 9
     },
     {
       "target_id": "TGT-p11836-1",

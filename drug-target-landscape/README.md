@@ -1,6 +1,6 @@
 # Drug–Target Landscape: Data Analysis
 
-**Research question:** Which targets are linked to the most drug records with a reported clinical phase or approval, and how does the evidence vary across target types, drug categories, and time?
+**Research question:** Which targets have the most drug records with a reported clinical phase or approval, and how does the evidence vary across target types, drug categories, and time?
 
 [**Explore the analytics dashboard**](https://ichunglo.github.io/data-analytics-portfolio/drug-target-landscape/dashboard/) · [Full blog explorer](https://ichunglo.github.io/posts/2026-10-02-drug-target-landscape/) · [Results](docs/RESULTS.md) · [Methods](docs/METHODS.md) · [Data sources](docs/DATA_SOURCES.md) · [SQL](sql/target_rankings.sql) · [Python](src/analyze.py)
 
@@ -8,9 +8,11 @@
 
 The audited local snapshot contains **27,932 drug records, 3,156 target records, and 40,915 drug–target relationships**. The default analysis uses the subset with a source-reported clinical phase or a drug-level approval: **10,779 distinct drug records, 2,428 targets, and 14,523 relationships**. Some target records represent families, complexes, or non-protein targets; some generic drug names remain unresolved.
 
-In this selected view, **CD19** is linked to 189 drug records, of which 12 have a source-reported approval. **DRD2** is linked to 160, including 94 with a reported approval. These are descriptions of the available records, not a measure of target quality or a probability of success. Approval is reported for the drug and may concern another indication or target.
+The interactive dashboard adds a separately sourced FDA annual approval chart for **2015–2026** and ten exact-name matches to FDA 2026 products. FDA's CDER annual counts are shown separately from CBER's incomplete cell and gene therapy review. The seven static figures in [Results](docs/RESULTS.md) remain based on the earlier v6 snapshot, so some approval counts can differ from the updated dashboard. Read the [FDA evidence and coverage notes](data/fda/README.md) and the [2025–2026 trial evidence snapshot](data/registry/README.md).
 
-![Horizontal bars comparing linked drugs and source-reported drug approvals across targets](figures/target-rankings.png)
+In this selected view, **CD19** has 189 drug records, of which 12 have a source-reported approval. **DRD2** has 160, including 94 with a reported approval. These are descriptions of the available records, not a measure of target quality or a probability of success. Approval is reported for the drug and may concern another indication or target.
+
+![Horizontal bars comparing drugs for each target and reported drug approvals](figures/target-rankings.png)
 
 ## Objective
 
@@ -35,12 +37,12 @@ The SQLite snapshot stores drugs, targets, relationships, source evidence, study
 
 ## Analysis and visualizations
 
-1. **Target ranking:** Count distinct linked drug records and overlay the subset with a source-reported drug approval.
+1. **Target ranking:** Count distinct drugs for each target and overlay the subset with a source-reported drug approval.
 2. **Drug categories:** Compare small molecules, biologics, other, and unknown classifications across highly connected targets.
-3. **2015–2024 candidate evidence:** Compare selected study-date proxies by target and year. A cell counts linked drugs, not trials; dates are not verified first clinical entry.
+3. **2015–2024 candidate evidence:** Compare selected study-date proxies by target and year. A cell counts drug records for the target, not trials; dates are not verified first clinical entry.
 4. **Target classes and drug types:** Summarize the range of recorded target classifications and drug modalities, including unknowns.
 5. **Connections per drug:** Show how many target records are linked to each distinct drug in the selected view.
-6. **Approval evidence gaps:** Identify well-connected targets whose linked drug records have no approval recorded, for further source review.
+6. **Approval evidence gaps:** Identify well-connected targets whose drug records have no approval recorded, for further source review.
 
 ![Heatmap of target records and selected study-date candidate years](figures/target-by-year.png)
 
@@ -48,13 +50,15 @@ The SQLite snapshot stores drugs, targets, relationships, source evidence, study
 
 ## Interactive dashboard
 
-The [analytics dashboard](https://ichunglo.github.io/data-analytics-portfolio/drug-target-landscape/dashboard/) displays the **50 targets with the most linked drug records** in this snapshot. Search by target name, filter by target class, or sort by linked drug count and source-reported approvals. The headline metrics cover the entire selected view; the interactive target list covers only those top 50. The [blog explorer](https://ichunglo.github.io/posts/2026-10-02-drug-target-landscape/) provides a separate way to explore underlying target records.
+The [analytics dashboard](https://ichunglo.github.io/data-analytics-portfolio/drug-target-landscape/dashboard/) displays the **50 targets with the most drug records** in this snapshot. Search by target name, filter by target class, or sort by drug count and reported approvals. The headline metrics cover the entire selected view; the interactive target list covers only those top 50. The [blog explorer](https://ichunglo.github.io/posts/2026-10-02-drug-target-landscape/) provides a separate way to explore underlying target records.
 
 The dashboard contains a small precomputed aggregate, not the full source database. Recreate it after running the real-data analysis:
 
 ```bash
 python drug-target-landscape/src/export_dashboard.py --ranking analysis-output/actual/target-ranking.csv --manifest analysis-output/actual/analysis-manifest.json --out drug-target-landscape/dashboard/data.js
 ```
+
+That command recreates the earlier v6-only dashboard. To reproduce the current FDA-updated target aggregate, first build the blog's FDA overlay and run `src/export_blog_snapshot.py --payload /path/to/audited-landscape-fda2026.json --out drug-target-landscape/dashboard/data.js`. The FDA annual product evidence is available in [`data/fda`](data/fda/); the independent 2026 overlay is partial and does not prove target relevance for the approved indication.
 
 ## Run the reproducible demo
 
@@ -98,6 +102,8 @@ drug-target-landscape/
 ├── src/analyze.py          Read-only analysis and figure generation
 ├── src/export_dashboard.py Export the top-50 dashboard aggregate
 ├── dashboard/              Interactive, static portfolio dashboard
+├── data/fda/               FDA event evidence, review status and annual counts
+├── data/registry/          Summary of the recent study candidate snapshot
 ├── sql/target_rankings.sql Distinct drug counts and source-reported approvals
 ├── examples/               Fictional demo database generator
 ├── tests/                  Counting and deduplication tests
