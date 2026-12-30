@@ -113,3 +113,7 @@ drug-target-landscape/
 ```
 
 Code is licensed under the repository’s [MIT license](../LICENSE). Third-party source data have their own terms. TTD redistribution terms were not independently confirmed; the underlying source snapshots and SQLite database are not included here. See [data sources](docs/DATA_SOURCES.md).
+
+### Latest evidence review
+
+The annual FDA dashboard now includes 342 source-verified product events, including product details cross-checked against FDA annual lists from 2021–2025 and selected historical CBER approval decisions. Historical CBER totals remain incomplete. The [registry review](data/registry/README.md) provides a portable candidate-level file with conservative ingredient-name corroboration; these names are not verified product or target identities and do not change target rankings.
