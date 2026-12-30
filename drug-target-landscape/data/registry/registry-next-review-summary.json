@@ -1,0 +1,26 @@
+{
+  "scope": "Only prior manual-only study-drug pairs. No target, study role, product, or clinical inference.",
+  "original_review_csv_sha256": "a53301aa8908ba0179982379f35e069e5bf1c7c2a5d9f860868b1c8e56231a02",
+  "original_summary_sha256": "9a4b449c3cae7b49da62b997ba2dc96ddf309565ff0b723483066fcb17e9a728",
+  "original_rows": 15771,
+  "manual_only_pairs": 2694,
+  "manual_only_rows": 3232,
+  "second_tier_corroborated_pairs": 0,
+  "unresolved_pairs": 2694,
+  "pair_reason_counts_nonexclusive": {
+    "base_name_not_unique": 1672,
+    "chembl_preferred_name_not_unique_or_missing": 1565,
+    "combination_record": 13,
+    "control_other_name": 5,
+    "duplicate_registry_intervention": 117,
+    "matched_other_name_only": 1785,
+    "nonstandard_ingredient_name": 904,
+    "not_canonical_name": 2250
+  },
+  "candidate_unique_primary_name_only_pairs": 264,
+  "decision": "No bulk promotion: saved preferred-name evidence does not independently establish a base alias to canonical identity, or the identity of an intervention when the match is only an other name.",
+  "output_sha256": {
+    "registry-next-review-unresolved-rows.csv": "572478526b901979ad5deb6ad35ff643247d458b43a20e1bc9b445ce9e7d97a8",
+    "registry-next-review-pairs.csv": "f6455bd722101bec574ba0e5d3983eca07961da140a85eb5eda0884a17e22465"
+  }
+}

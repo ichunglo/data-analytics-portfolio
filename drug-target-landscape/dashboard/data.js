@@ -6,10 +6,10 @@ window.LANDSCAPE_DATA = {
     "drug_count": 10779,
     "relationship_count": 14523,
     "fda_2026_overlay": {
-      "drug_count": 10,
-      "newly_approved_in_view": 7,
-      "fda_layer_sha256": "f5da8a624ab382bc29486558a0804520a26a619d168188e59515e16df33f6bdb",
-      "note": "Unique exact canonical-name matches to FDA products; target relevance for the approved indication is not necessarily verified."
+      "drug_count": 17,
+      "newly_approved_in_view": 13,
+      "fda_layer_sha256": "0410fa2648c153b1a2a982aed66549a2f91b7cce90e10d47b04c0732270a2ce8",
+      "note": "FDA ingredient-name matches include exact canonical names and source-reviewed development-code aliases; target relevance for the approved indication is not necessarily verified."
     },
     "limits": [
       "Source-reported approval may be non-US and is a drug-level claim.",
@@ -64,7 +64,7 @@ window.LANDSCAPE_DATA = {
       "gene_symbol": "NR3C1",
       "target_category": "Nuclear hormone receptors",
       "linked_drugs": 92,
-      "reported_approved": 65
+      "reported_approved": 66
     },
     {
       "target_id": "TGT-p03372-1",

@@ -9,3 +9,5 @@ The full registry snapshot and candidate SQLite remain local. Source: [ClinicalT
 ## Name review
 
 `registry-name-review-2025-2026.csv.gz` has 15,771 review rows, including NCT and ChEMBL identifiers and source links. Of 11,437 study–drug candidate pairs, 8,743 have a corroborated ingredient name across the registry, baseline and ChEMBL 37 snapshot; 2,694 pairs need further review. Name agreement is not verification of product identity, trial role, target or outcome. The pairs do not change target counts. ChEMBL and the baseline may share upstream sources. Source: [ChEMBL](https://www.ebi.ac.uk/chembl/) and [ClinicalTrials.gov](https://clinicaltrials.gov/data-api/about-api). The associated summary contains input hashes, and the full audit remains local.
+
+`registry-next-review-pairs.csv` and its summary preserve the 2,694 manual-only pairs. A follow-up review found no defensible bulk identity rule for those pairs, so they remain unresolved.
