@@ -4,6 +4,10 @@
 
 [**Explore the analytics dashboard**](https://ichunglo.github.io/data-analytics-portfolio/drug-target-landscape/dashboard/) · [Full blog explorer](https://ichunglo.github.io/posts/2026-10-02-drug-target-landscape/) · [Results](docs/RESULTS.md) · [Methods](docs/METHODS.md) · [Data sources](docs/DATA_SOURCES.md) · [SQL](sql/target_rankings.sql) · [Python](src/analyze.py)
 
+## Open Targets single-drug view (new)
+
+A separate, simplified [Open Targets 26.12 dataset](data/opentargets-26.12/README.md) contains **4,430 drugs**, of which **4,340** appear in selected studies started in 2017–2026 and **1,466** have an FDA application recorded in any year. The [blog dashboard](https://ichunglo.github.io/posts/2026-10-02-drug-target-landscape/#opentargets-landscape) shows the target ranking and source links. The ClinicalTrials.gov snapshot is through November 3, 2026. One source-recorded target is used when available; **2,410 drugs** have multiple or no recorded targets and are marked unclear. Missing FDA evidence is not proof a drug is unapproved. This new view is not directly comparable with the earlier combined-source analysis below. See the [downloadable JSON](data/opentargets-26.12/single-agent.json), [source manifest](data/opentargets-26.12/manifest.json), and [builder](src/build_opentargets_single_agent.py).
+
 ## Project at a glance
 
 The audited local snapshot contains **27,932 drug records, 3,156 target records, and 40,915 drug–target relationships**. The default analysis uses the subset with a source-reported clinical phase or a drug-level approval: **10,779 distinct drug records, 2,428 targets, and 14,523 relationships**. Some target records represent families, complexes, or non-protein targets; some generic drug names remain unresolved.
