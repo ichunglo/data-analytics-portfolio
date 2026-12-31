@@ -6,7 +6,7 @@ Which molecular targets had the most drugs in clinical studies or FDA approval r
 
 ## Data and analysis
 
-The dashboard shows **1,692 distinct drugs with identifiable targets**: 1,624 have a qualifying study record and 390 have a mapped FDA approval record in the period. These groups overlap. Target rankings count distinct drugs per target, and the annual graph counts FDA-recorded drugs in this dataset, not all FDA approvals. Drugs with unknown targets and non-target therapies remain in the underlying data but are not shown in the dashboard.
+The dashboard shows **1,697 distinct drugs with identifiable targets**: 1,629 have a qualifying study record and 390 have a mapped FDA approval record in the period. These groups overlap. Target rankings count distinct drugs per target, and the annual graph counts FDA-recorded drugs in this dataset, not all FDA approvals. Drugs with unknown targets and non-target therapies remain in the underlying data but are not shown in the dashboard.
 
 The combined dataset draws on Open Targets 26.12, ClinicalTrials.gov, FDA records, Therapeutic Target Database (TTD), UniProt, and [The evolving landscape of drug targets](https://doi.org/10.1038/s41573-026-01530-3). Records are reconciled conservatively using identifiers, drug names, targets and study evidence. Direct regulatory evidence takes precedence for the specific claims it supports. Ambiguous matches remain traceable in the audit files rather than being silently merged.
 
@@ -24,7 +24,7 @@ flowchart LR
 
 ## Explore and reproduce
 
-The [unified dataset](data/unified-landscape/unified.json) and [merge audit](data/unified-landscape/merge-audit.csv) are included. The [FDA product additions](data/unified-landscape/fda-verified-additions.csv), [top-target audit](data/unified-landscape/top-target-audit.md), [historical alias screen](data/unified-landscape/historical-alias-screen.csv), and [historical crosswalk](data/unified-landscape/historical-drug-crosswalk.csv), [candidate screen](data/unified-landscape/historical-enrichment-screen.csv), and [manifest](data/unified-landscape/manifest.json) document the source inputs and decisions. The manifest references the source paths in the blog project; rebuilding requires those source snapshots and the scripts in the [blog repository](https://github.com/ichunglo/ichunglo.github.io).
+The [unified dataset](data/unified-landscape/unified.json) and [merge audit](data/unified-landscape/merge-audit.csv) are included. The [FDA date review](data/unified-landscape/fda-date-review-20261230.md), [historical bulk-screen report](data/unified-landscape/historical-bulk-report.md), [top-target follow-up](data/unified-landscape/top-target-review-report.md), [FDA product additions](data/unified-landscape/fda-verified-additions.csv), [top-target audit](data/unified-landscape/top-target-audit.md), [historical alias screen](data/unified-landscape/historical-alias-screen.csv), and [historical crosswalk](data/unified-landscape/historical-drug-crosswalk.csv), [candidate screen](data/unified-landscape/historical-enrichment-screen.csv), and [manifest](data/unified-landscape/manifest.json) document the source inputs and decisions. The manifest references the source paths in the blog project; rebuilding requires those source snapshots and the scripts in the [blog repository](https://github.com/ichunglo/ichunglo.github.io).
 
 To run the dashboard locally from the repository root:
 
