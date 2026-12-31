@@ -1,12 +1,12 @@
 # Drug–Target Landscape: Data Analysis
 
-Which molecular targets had the most drugs in clinical studies or FDA approval records during 2015–2026? This project combines the available evidence into a single dataset and interactive dashboard.
+Which molecular targets had the most drugs studied in 2015–2026, and which of those recorded drugs have FDA approvals? This project combines the available evidence into a single dataset and interactive dashboard.
 
 [Explore the dashboard](https://ichunglo.github.io/data-analytics-portfolio/drug-target-landscape/dashboard/) · [Read the blog article](https://ichunglo.github.io/posts/2026-10-02-drug-target-landscape/) · [Dataset and audit files](data/unified-landscape/)
 
 ## Data and analysis
 
-The dashboard shows **1,697 distinct drugs with identifiable targets**: 1,629 have a qualifying study record and 390 have a mapped FDA approval record in the period. These groups overlap. Target rankings count distinct drugs per target, and the annual graph counts FDA-recorded drugs in this dataset, not all FDA approvals. Drugs with unknown targets and non-target therapies remain in the underlying data but are not shown in the dashboard.
+The dashboard shows **1,697 distinct drugs with identifiable targets**: 1,629 have a qualifying study record and 810 have a mapped FDA approval from any year through 2026. These groups overlap. Of the FDA-approved drugs, 390 have an approval record dated 2015–2026. Target rankings count distinct drugs per target, and the annual graph counts FDA-recorded drugs in this dataset, not all FDA approvals. Drugs with unknown targets and non-target therapies remain in the underlying data but are not shown in the dashboard.
 
 The combined dataset draws on Open Targets 26.12, ClinicalTrials.gov, FDA records, Therapeutic Target Database (TTD), UniProt, and [The evolving landscape of drug targets](https://doi.org/10.1038/s41573-026-01530-3). Records are reconciled conservatively using identifiers, drug names, targets and study evidence. Direct regulatory evidence takes precedence for the specific claims it supports. Ambiguous matches remain traceable in the audit files rather than being silently merged.
 
